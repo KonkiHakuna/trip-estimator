@@ -26,6 +26,9 @@ def transform_exchange_rates(data):
     return df[["date", "code", "currency", "rate_pln"]]
 
 def get_exchange_rate(code, df):
+    # Normalize the currency code.
+    code = code.strip().upper()
+
     # PLN is the base currency of the NBP exchange rate table.
     if code == "PLN":
         return 1.0
@@ -35,4 +38,4 @@ def get_exchange_rate(code, df):
     if result.empty:
         raise ValueError(f"Currency {code} not found.")
 
-    return result["rate_pln"].iloc[0]
+    return float(result["rate_pln"].iloc[0])

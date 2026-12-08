@@ -17,12 +17,12 @@ def calculate_accommodation_cost(nights, price_per_night):
     return accommodation_cost
 
 
-def calculate_total_cost(fuel_cost, accommodation_cost, other_costs):
+def calculate_total_cost(*costs):
     # Combine all travel expenses.
-    if fuel_cost < 0 or accommodation_cost < 0 or other_costs < 0:
+    if any(cost < 0 for cost in costs):
         raise ValueError("Travel costs cannot be negative.")
 
-    total_cost = fuel_cost + accommodation_cost + other_costs
+    total_cost = sum(costs)
     return total_cost
 
 
