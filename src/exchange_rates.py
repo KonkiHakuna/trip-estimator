@@ -24,3 +24,15 @@ def transform_exchange_rates(data):
     df = df.rename(columns={"mid": "rate_pln"})
 
     return df[["date", "code", "currency", "rate_pln"]]
+
+def get_exchange_rate(code, df):
+    # PLN is the base currency of the NBP exchange rate table.
+    if code == "PLN":
+        return 1.0
+
+    result = df[df["code"] == code]
+
+    if result.empty:
+        raise ValueError(f"Currency {code} not found.")
+
+    return result["rate_pln"].iloc[0]
