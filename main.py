@@ -1,5 +1,7 @@
-from src.trip import Money, TripInput, estimate_trip
+import sqlite3
 
+from src.trip import Money, TripInput, estimate_trip
+from src.database import initialize_database, save_trip_scenario
 
 def input_money(label, default_currency):
     # Collect an amount and its currency.
@@ -125,12 +127,22 @@ def main():
     print("Trip Estimator\n")
 
     try:
+        initialize_database()
+
         trip = collect_trip_input()
         result = estimate_trip(trip)
+
         print_trip_result(result)
+
+        trip_id = save_trip_scenario(trip, result)
+
+        print(f"\nTrip saved successfully. ID: {trip_id}")
 
     except ValueError as e:
         print(f"Error: {e}")
+
+    except sqlite3.Error as e:
+        print(f"Database error: {e}")
 
 
 if __name__ == "__main__":

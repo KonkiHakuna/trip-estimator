@@ -177,6 +177,9 @@ def estimate_trip(trip):
     return {
         "departure": departure["name"],
         "destination": destination["name"],
+        "departure_location": departure,
+        "destination_location": destination,
+        "route": route,
         "distance_km": distance_km,
         "people": trip.people,
         "currency": output_currency,
