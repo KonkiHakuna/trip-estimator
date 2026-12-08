@@ -61,7 +61,7 @@ def get_trip_summaries():
     finally:
         connection.close()
 
-def get_trip_details(trip_id):
+def get_trip_details(trip_id=None):
     connection = get_connection()
 
     # Retrieve detailed costs and exchange rates.
@@ -83,13 +83,13 @@ def get_trip_details(trip_id):
         JOIN trip_exchange_rates e
             ON c.trip_id = e.trip_id
             AND c.original_currency = e.currency
-        WHERE c.trip_id = ?
-        ORDER BY c.id;
+        WHERE (? IS NULL OR c.trip_id = ?)
+        ORDER BY c.trip_id, c.id;
     """
 
     try:
         return pd.read_sql_query(
-            query, connection, params=[trip_id]
+            query, connection, params=[trip_id, trip_id]
         )
 
     finally:
