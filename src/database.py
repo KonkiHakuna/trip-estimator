@@ -5,15 +5,15 @@ from pathlib import Path
 DATABASE_PATH = Path(__file__).resolve().parent.parent / "trips.db"
 
 
-def get_connection():
+def get_connection(database_path=DATABASE_PATH):
     # Connect to the SQLite database.
-    connection = sqlite3.connect(DATABASE_PATH)
+    connection = sqlite3.connect(database_path)
     connection.execute("PRAGMA foreign_keys = ON")
     return connection
 
-def initialize_database():
+def initialize_database(database_path=DATABASE_PATH):
     # Create the database tables.
-    connection = get_connection()
+    connection = get_connection(database_path)
     cursor = connection.cursor()
 
     try:
@@ -258,8 +258,8 @@ def save_exchange_rates(connection, trip_id, result):
         VALUES (?, ?, ?);
     """, records)
 
-def save_trip_scenario(trip, result):
-    connection = get_connection()
+def save_trip_scenario(trip, result, database_path=DATABASE_PATH):
+    connection = get_connection(database_path)
 
     try:
         # Start the transaction.
