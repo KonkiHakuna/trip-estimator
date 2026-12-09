@@ -1,10 +1,10 @@
 import pandas as pd
 
-from src.database import get_connection
+from src.database import get_connection, DATABASE_PATH
 
 
-def get_trip_summaries():
-    connection = get_connection()
+def get_trip_summaries(database_path=DATABASE_PATH):
+    connection = get_connection(database_path)
 
     # Aggregate costs for each trip.
     query = """
@@ -61,8 +61,8 @@ def get_trip_summaries():
     finally:
         connection.close()
 
-def get_trip_details(trip_id=None):
-    connection = get_connection()
+def get_trip_details(trip_id=None, database_path=DATABASE_PATH):
+    connection = get_connection(database_path)
 
     # Retrieve detailed costs and exchange rates.
     query = """

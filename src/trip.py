@@ -97,6 +97,13 @@ def estimate_trip(trip):
         raise ValueError("Exchange rates unavailable.")
 
     df = transform_exchange_rates(data)
+
+    return calculate_trip(trip, departure, destination, route, df)
+
+
+def calculate_trip(trip, departure, destination, route, df):
+    validate_trip(trip)
+
     output_currency = trip.output_currency.strip().upper()
     output_rate = get_exchange_rate(output_currency, df)
 
