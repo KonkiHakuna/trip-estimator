@@ -1,0 +1,16 @@
+{
+  "name": "Trip Estimator - Alpine Blue",
+  "dataColors": [
+    "#2879B8",
+    "#63B6D7",
+    "#438C96",
+    "#586FA7",
+    "#93C5EA",
+    "#39708D",
+    "#A5BBCD",
+    "#204D70"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#173B56",
+  "tableAccent": "#2879B8"
+}
